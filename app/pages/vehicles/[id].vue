@@ -21,18 +21,45 @@ if (!vehicle) {
   throw createError({ statusCode: 404, statusMessage: 'Vehicle not found' })
 }
 
-const activeImage = ref(vehicle.images[0])
-
-const whatsappUrl = `https://wa.me/254737579415?text=${encodeURIComponent(
+const activeImage = ref(vehicle.images[0] ?? '')
+const statusMeta = getVehicleStatusMeta(vehicle.status)
+const whatsappUrl = useWhatsAppUrl(
   `Hello Global JMK Auto, I am interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model}. Please share more details.`,
-)}`
+)
+
+const pageTitle = `${vehicle.year} ${vehicle.make} ${vehicle.model} | Global JMK Auto`
+const pageDescription = `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Mombasa. Contact Global JMK Auto for details and availability.`
 
 useHead({
-  title: `${vehicle.year} ${vehicle.make} ${vehicle.model} | Global JMK Auto`,
+  title: pageTitle,
   meta: [
+    { name: 'description', content: pageDescription },
+    { property: 'og:title', content: pageTitle },
+    { property: 'og:description', content: pageDescription },
+    { property: 'og:type', content: 'website' },
+    ...(vehicle.images[0] ? [{ property: 'og:image', content: vehicle.images[0] }] : []),
+  ],
+  script: [
     {
-      name: 'description',
-      content: `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Mombasa. Contact Global JMK Auto for details and availability.`,
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Vehicle',
+        name: `${vehicle.year} ${vehicle.make} ${vehicle.model} ${vehicle.variant}`.trim(),
+        brand: { '@type': 'Brand', name: vehicle.make },
+        model: vehicle.model,
+        vehicleModelDate: String(vehicle.year),
+        mileageFromOdometer: {
+          '@type': 'QuantitativeValue',
+          value: vehicle.mileage,
+          unitCode: 'KMT',
+        },
+        fuelType: vehicle.fuel,
+        vehicleTransmission: vehicle.transmission,
+        bodyType: vehicle.bodyType,
+        seatingCapacity: vehicle.seats,
+        image: vehicle.images,
+      }),
     },
   ],
 })
@@ -49,9 +76,14 @@ useHead({
     <section class="vehicle-detail">
       <div class="vehicle-gallery">
         <div class="vehicle-gallery-main">
-          <img :src="activeImage" :alt="`${vehicle.year} ${vehicle.make} ${vehicle.model}`" />
-          <span class="vehicle-status" :class="`status-${vehicle.status}`">
-            {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : vehicle.status === 'sold' ? 'Sold' : 'Available' }}
+          <img
+            v-if="activeImage"
+            :src="activeImage"
+            :alt="`${vehicle.year} ${vehicle.make} ${vehicle.model}`"
+          />
+          <div v-else class="vehicle-image-empty">No photo available</div>
+          <span class="vehicle-status" :class="`status-${statusMeta.cssKey}`">
+            {{ statusMeta.badge }}
           </span>
         </div>
         <div v-if="vehicle.images.length > 1" class="vehicle-thumbnails">
@@ -73,8 +105,8 @@ useHead({
         <h1>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h1>
         <p class="vehicle-detail-variant">{{ vehicle.variant }}</p>
         <p class="vehicle-availability">
-          <span :class="`status-dot status-dot-${vehicle.status}`"></span>
-          {{ vehicle.status === 'new' ? 'New arrival' : vehicle.status === 'reserved' ? 'Currently reserved' : vehicle.status === 'sold' ? 'Sold' : 'Available to enquire' }}
+          <span :class="`status-dot status-dot-${statusMeta.cssKey}`"></span>
+          {{ statusMeta.availability }}
         </p>
         <div class="vehicle-detail-actions">
           <a class="button button-dark" :href="whatsappUrl" target="_blank" rel="noopener noreferrer">

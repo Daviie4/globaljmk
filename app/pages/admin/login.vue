@@ -65,7 +65,10 @@ async function signIn() {
   await navigateTo(destination)
 }
 
-useHead({ title: 'Admin sign in | Global JMK Auto' })
+useHead({
+  title: 'Admin sign in | Global JMK Auto',
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+})
 </script>
 
 <template>

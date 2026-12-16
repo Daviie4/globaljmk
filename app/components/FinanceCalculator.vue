@@ -27,6 +27,17 @@ const monthlyPayment = computed(() => {
 function formatPrice(price: number) {
   return new Intl.NumberFormat('en-KE').format(price)
 }
+const whatsappHref = computed(() =>
+  useWhatsAppUrl(
+    [
+      'Hello Global JMK Auto, I would like to ask about vehicle financing.',
+      `Vehicle price: KES ${formatPrice(Number(finance.price) || 0)}`,
+      `Deposit: KES ${formatPrice(Number(finance.deposit) || 0)}`,
+      `Loan period: ${finance.months} months`,
+      `Estimated payment: KES ${formatPrice(monthlyPayment.value)} / month`,
+    ].join('\n'),
+  ),
+)
 </script>
 
 <template>
@@ -59,7 +70,7 @@ function formatPrice(price: number) {
     </div>
     <a
       class="calculator-link"
-      href="https://wa.me/254737579415?text=Hello%20Global%20JMK%20Auto%2C%20I%20would%20like%20to%20ask%20about%20vehicle%20financing."
+      :href="whatsappHref"
       target="_blank"
       rel="noopener noreferrer"
     >

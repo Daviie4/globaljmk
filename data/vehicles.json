@@ -13,7 +13,7 @@
     "seats": 7,
     "engine": "2.8L Turbo Diesel I4",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
@@ -64,7 +64,7 @@
     "seats": 5,
     "engine": "2.4L Turbo Diesel",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=65",
       "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=700&q=65"
@@ -88,7 +88,7 @@
     "seats": 5,
     "engine": "2.0L Petrol",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
@@ -112,7 +112,7 @@
     "seats": 5,
     "engine": "1.8L Hybrid",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=65",
       "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=65"
@@ -160,7 +160,7 @@
     "seats": 7,
     "engine": "2.0L Petrol",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65"
@@ -184,7 +184,7 @@
     "seats": 7,
     "engine": "4.0L V6",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
@@ -207,7 +207,7 @@
     "seats": 5,
     "engine": "2.5L Turbo Diesel",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=700&q=65",
       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=65"
@@ -230,7 +230,7 @@
     "seats": 5,
     "engine": "2.0L Turbo Boxer",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
@@ -254,7 +254,7 @@
     "seats": 5,
     "engine": "1.6L Boxer",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=700&q=65",
       "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=65"
@@ -302,7 +302,7 @@
     "seats": 5,
     "engine": "3.0L Turbo I6",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65",
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
@@ -350,7 +350,7 @@
     "seats": 5,
     "engine": "2.0L Turbo I4",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=65",
       "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&q=65"
@@ -373,7 +373,7 @@
     "seats": 5,
     "engine": "3.0L Turbo I6",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=65"
@@ -397,7 +397,7 @@
     "seats": 7,
     "engine": "3.0L V6",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
       "https://images.unsplash.com/photo-1493238792000-8113da705763?w=700&q=65"
@@ -421,7 +421,7 @@
     "seats": 7,
     "engine": "5.7L V8",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=65",
       "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65"
@@ -469,7 +469,7 @@
     "seats": 7,
     "engine": "3.0L V6",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
@@ -493,7 +493,7 @@
     "seats": 5,
     "engine": "2.0L Skyactiv",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65"
@@ -517,7 +517,7 @@
     "seats": 5,
     "engine": "2.4L I4",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
@@ -565,7 +565,7 @@
     "seats": 5,
     "engine": "3.0L Turbo I6",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
       "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65"
@@ -589,7 +589,7 @@
     "seats": 5,
     "engine": "2.0L Turbo I4",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
       "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
@@ -660,7 +660,7 @@
     "seats": 5,
     "engine": "1.2L Hybrid",
     "location": "Mombasa",
-    "status": "instock",
+    "status": "available",
     "images": [
       "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=700&q=65",
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=65"

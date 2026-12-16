@@ -1,4 +1,9 @@
 <script setup lang="ts">
+const { site } = useAppConfig()
+const whatsappHref = useWhatsAppUrl(
+  'Hello Global JMK Auto, I would like to know more about your available vehicles.',
+)
+
 useHead({
   title: 'Contact Global JMK Auto | Mombasa',
   meta: [{ name: 'description', content: 'Call, WhatsApp, email, or visit Global JMK Auto in Ganjoni, Mombasa.' }],
@@ -22,14 +27,14 @@ useHead({
         <h2>We’re easy to reach.</h2>
         <p>Get in touch in the way that works for you, or visit us in Ganjoni.</p>
         <div class="contact-methods">
-          <a href="tel:+254727907051"><span>PHONE</span><strong>0727 907 051</strong><small>Call our team</small></a>
-          <a href="tel:+254737579415"><span>PHONE</span><strong>0737 579 415</strong><small>Call or WhatsApp</small></a>
-          <a href="mailto:jokiteve2015@gmail.com"><span>EMAIL</span><strong>jokiteve2015@gmail.com</strong><small>We’ll get back to you</small></a>
-          <div><span>VISIT</span><strong>Ganjoni, Mombasa, Kenya</strong><small>Mon–Sat, 8:00 AM – 6:30 PM</small></div>
+          <a :href="`tel:${site.phonePrimary}`"><span>PHONE</span><strong>{{ site.phonePrimaryDisplay }}</strong><small>Call our team</small></a>
+          <a :href="`tel:${site.phoneSecondary}`"><span>PHONE</span><strong>{{ site.phoneSecondaryDisplay }}</strong><small>Call or WhatsApp</small></a>
+          <a :href="`mailto:${site.email}`"><span>EMAIL</span><strong>{{ site.email }}</strong><small>We’ll get back to you</small></a>
+          <div><span>VISIT</span><strong>{{ site.location }}</strong><small>{{ site.hours }}</small></div>
         </div>
         <a
           class="button button-dark"
-          href="https://www.google.com/maps/search/?api=1&query=Global%20JMK%20Auto%2C%20Ganjoni%2C%20Mombasa%2C%20Kenya"
+          :href="site.mapsUrl"
           target="_blank"
           rel="noopener noreferrer"
         >Get directions <span>↗</span></a>
@@ -46,7 +51,7 @@ useHead({
           <p>Tell us what you’re looking for. We’ll point you in the right direction.</p>
           <a
             class="button button-accent"
-            href="https://wa.me/254737579415?text=Hello%20Global%20JMK%20Auto%2C%20I%20would%20like%20to%20know%20more%20about%20your%20available%20vehicles."
+            :href="whatsappHref"
             target="_blank"
             rel="noopener noreferrer"
           >Message us on WhatsApp <span>↗</span></a>

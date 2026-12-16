@@ -8,11 +8,7 @@ function submitSellerRequest() {
     `Phone: ${seller.phone}`,
     `Vehicle: ${seller.make} ${seller.model}`,
   ].join('\n')
-  window.open(
-    `https://wa.me/254737579415?text=${encodeURIComponent(message)}`,
-    '_blank',
-    'noopener,noreferrer',
-  )
+  window.open(useWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
 }
 
 useHead({

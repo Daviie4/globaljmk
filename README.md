@@ -67,3 +67,8 @@ vehicle image uploads.
 The admin portal can create and edit vehicles, publish or unpublish listings,
 and upload or remove photos. Public catalog responses only include published
 vehicle fields and photos.
+
+If Supabase reports `permission denied for table vehicles` or
+`permission denied for table vehicle_images`, rerun `supabase/schema.sql` in the
+SQL Editor. It applies the required table grants while keeping row-level
+security enabled.

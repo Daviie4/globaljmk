@@ -1,7 +1,11 @@
 <script setup lang="ts">
 const menuOpen = ref(false)
+const whatsappHref = useWhatsAppUrl(
+  'Hello Global JMK Auto, I would like to know more about your available vehicles.',
+)
 
 const links = [
+  { label: 'Home', to: '/' },
   { label: 'Our cars', to: '/inventory' },
   { label: 'About us', to: '/about' },
   { label: 'Financing', to: '/financing' },
@@ -38,7 +42,7 @@ const links = [
         </NuxtLink>
         <a
           class="nav-cta"
-          href="https://wa.me/254737579415?text=Hello%20Global%20JMK%20Auto%2C%20I%20would%20like%20to%20know%20more%20about%20your%20available%20vehicles."
+          :href="whatsappHref"
           target="_blank"
           rel="noopener noreferrer"
         >

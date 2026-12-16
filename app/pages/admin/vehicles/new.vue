@@ -9,7 +9,7 @@ useHead({ title: 'Add vehicle | Global JMK Admin' })
       <div>
         <NuxtLink class="admin-breadcrumb" to="/admin">← Inventory overview</NuxtLink>
         <h1>Add a vehicle.</h1>
-        <p>Enter the details for a new inventory listing.</p>
+        <p>Drop photos first — they upload in the background while you fill in the details.</p>
       </div>
     </div>
     <AdminVehicleEditor />

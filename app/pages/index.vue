@@ -1,14 +1,62 @@
 <script setup lang="ts">
 import type { Vehicle } from '../types/vehicle'
 
+const { site } = useAppConfig()
 const { data: inventoryData, error: inventoryError } = await useFetch<Vehicle[]>('/api/vehicles')
 const inventory = computed(() => inventoryData.value ?? [])
-const featuredVehicles = computed(() =>
-  inventory.value
-    .filter((vehicle) => vehicle.tags.includes('featured') && vehicle.status !== 'reserved')
-    .slice(0, 3),
-)
+const vehicleSections = computed(() => {
+  const availableVehicles = inventory.value.filter(
+    (vehicle) => vehicle.status !== 'reserved' && vehicle.status !== 'sold',
+  )
+
+  return [
+    {
+      eyebrow: 'HANDPICKED FOR YOU',
+      title: 'Featured Vehicles',
+      description: 'A few standout cars currently available at Global JMK Auto.',
+      tag: 'featured',
+      matches: (vehicle: Vehicle) => vehicle.tags.includes('featured'),
+    },
+    {
+      eyebrow: 'JUST ARRIVED',
+      title: 'New Arrivals',
+      description: 'Take a look at the latest additions to our showroom.',
+      tag: 'newArrival',
+      matches: (vehicle: Vehicle) => vehicle.tags.includes('newArrival') || vehicle.status === 'new',
+    },
+    {
+      eyebrow: 'ROOM FOR EVERYONE',
+      title: 'Family Cars',
+      description: 'Comfortable, practical choices for everyday family journeys.',
+      tag: 'familyCar',
+      matches: (vehicle: Vehicle) => vehicle.tags.includes('familyCar'),
+    },
+    {
+      eyebrow: 'COMFORT AND CAPABILITY',
+      title: 'Premium SUVs',
+      description: 'Refined SUVs selected for comfort, space, and capability.',
+      tag: 'premiumSUV',
+      matches: (vehicle: Vehicle) => vehicle.tags.includes('premiumSUV'),
+    },
+    {
+      eyebrow: 'READY FOR THE JOB',
+      title: 'Pickups and Trucks',
+      description: 'Versatile vehicles with the strength to work hard.',
+      tag: 'pickup',
+      matches: (vehicle: Vehicle) =>
+        vehicle.tags.includes('pickup') || /pickup|truck/i.test(vehicle.bodyType),
+    },
+  ]
+    .map((section) => ({
+      ...section,
+      vehicles: availableVehicles.filter(section.matches).slice(0, 3),
+    }))
+    .filter((section) => section.vehicles.length > 0)
+})
 const makes = computed(() => [...new Set(inventory.value.map((vehicle) => vehicle.make))].sort())
+const bodyTypes = computed(() =>
+  [...new Set(inventory.value.map((vehicle) => vehicle.bodyType).filter(Boolean))].sort(),
+)
 const search = reactive({ make: '', bodyType: '' })
 
 function searchCars() {
@@ -18,13 +66,35 @@ function searchCars() {
   navigateTo({ path: '/inventory', query })
 }
 
+const pageTitle = 'Global JMK Auto | Quality Cars for Sale in Mombasa'
+const pageDescription =
+  'Discover quality vehicles at Global JMK Auto in Mombasa, Kenya. Browse available cars and enquire directly with our team.'
+
 useHead({
-  title: 'Global JMK Auto | Quality Cars for Sale in Mombasa',
+  title: pageTitle,
   meta: [
+    { name: 'description', content: pageDescription },
+    { property: 'og:title', content: pageTitle },
+    { property: 'og:description', content: pageDescription },
+    { property: 'og:type', content: 'website' },
+  ],
+  script: [
     {
-      name: 'description',
-      content:
-        'Discover quality vehicles at Global JMK Auto in Mombasa, Kenya. Browse available cars and enquire directly with our team.',
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'AutoDealer',
+        name: site.name,
+        telephone: site.phonePrimary,
+        email: site.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Ganjoni',
+          addressLocality: 'Mombasa',
+          addressCountry: 'KE',
+        },
+        openingHours: 'Mo-Sa 08:00-18:30',
+      }),
     },
   ],
 })
@@ -42,7 +112,7 @@ useHead({
         </p>
         <div class="hero-actions">
           <NuxtLink class="button button-dark" to="/inventory">Explore our cars <span aria-hidden="true">↗</span></NuxtLink>
-          <a class="text-link" href="tel:+254727907051">Talk to a specialist <span>→</span></a>
+          <a class="text-link" :href="`tel:${site.phonePrimary}`">Talk to a specialist <span>→</span></a>
         </div>
         <div class="hero-note">
           <span class="note-icon">✳</span>
@@ -84,7 +154,7 @@ useHead({
           <span>BODY TYPE</span>
           <select v-model="search.bodyType" aria-label="Choose body type">
             <option value="">Any type</option>
-            <option v-for="type in ['SUV', 'Sedan', 'Hatchback', 'Pickup', 'Luxury']" :key="type">
+            <option v-for="type in bodyTypes" :key="type" :value="type">
               {{ type }}
             </option>
           </select>
@@ -100,23 +170,30 @@ useHead({
       <div class="trust-item"><span>04</span><strong>Easy to reach</strong><small>Call or WhatsApp our team</small></div>
     </section>
 
-    <section class="section featured-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow"><span class="eyebrow-line"></span> A FEW GOOD PICKS</span>
-          <h2>Worth a closer look.</h2>
-          <p>A small selection from the cars currently available at Global JMK Auto.</p>
+    <template v-for="(section, index) in vehicleSections" :key="section.tag">
+      <section class="section featured-section" :class="{ 'category-section': index > 0 }">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> {{ section.eyebrow }}</span>
+            <h2>{{ section.title }}</h2>
+            <p>{{ section.description }}</p>
+          </div>
+          <NuxtLink class="text-link desktop-link" :to="{ path: '/inventory', query: { tag: section.tag } }">
+            View all {{ section.title.toLowerCase() }} <span>→</span>
+          </NuxtLink>
         </div>
-        <NuxtLink class="text-link desktop-link" to="/inventory">View all {{ inventory.length }} cars <span>→</span></NuxtLink>
-      </div>
-      <p v-if="inventoryError" class="catalog-error" role="alert">
-        Vehicle listings could not be loaded. Please try again later or contact our team.
-      </p>
-      <div class="vehicle-grid featured-grid">
-        <VehicleCard v-for="vehicle in featuredVehicles" :key="vehicle.id" :vehicle="vehicle" />
-      </div>
-      <NuxtLink class="button button-outline mobile-all-cars" to="/inventory">Browse all cars <span>→</span></NuxtLink>
-    </section>
+        <p v-if="index === 0 && inventoryError" class="catalog-error" role="alert">
+          Vehicle listings could not be loaded. Please try again later or contact our team.
+        </p>
+        <div class="vehicle-grid featured-grid">
+          <VehicleCard v-for="vehicle in section.vehicles" :key="vehicle.id" :vehicle="vehicle" />
+        </div>
+        <NuxtLink
+          class="button button-outline mobile-all-cars"
+          :to="{ path: '/inventory', query: { tag: section.tag } }"
+        >Browse {{ section.title.toLowerCase() }} <span>→</span></NuxtLink>
+      </section>
+    </template>
 
     <section class="home-about">
       <div class="home-about-copy">

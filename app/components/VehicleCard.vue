@@ -1,24 +1,29 @@
 <script setup lang="ts">
 import type { Vehicle } from '../types/vehicle'
 
-defineProps<{ vehicle: Vehicle }>()
+const props = defineProps<{ vehicle: Vehicle }>()
 
-function whatsappLink(vehicle: Vehicle) {
-  const message = `Hello Global JMK Auto, I am interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model}. Please share more details.`
-  return `https://wa.me/254737579415?text=${encodeURIComponent(message)}`
-}
+const statusMeta = computed(() => getVehicleStatusMeta(props.vehicle.status))
+const primaryImage = computed(() => props.vehicle.images[0] || '')
+const whatsappHref = computed(() =>
+  useWhatsAppUrl(
+    `Hello Global JMK Auto, I am interested in the ${props.vehicle.year} ${props.vehicle.make} ${props.vehicle.model}. Please share more details.`,
+  ),
+)
 </script>
 
 <template>
   <article class="vehicle-card">
     <NuxtLink class="vehicle-image" :to="`/vehicles/${vehicle.id}`">
       <img
-        :src="vehicle.images[0]"
+        v-if="primaryImage"
+        :src="primaryImage"
         :alt="`${vehicle.year} ${vehicle.make} ${vehicle.model}`"
         loading="lazy"
       />
-      <span class="vehicle-status" :class="`status-${vehicle.status}`">
-        {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : vehicle.status === 'sold' ? 'Sold' : 'Available' }}
+      <div v-else class="vehicle-image-empty">No photo available</div>
+      <span class="vehicle-status" :class="`status-${statusMeta.cssKey}`">
+        {{ statusMeta.badge }}
       </span>
       <span class="image-arrow" aria-hidden="true">↗</span>
     </NuxtLink>
@@ -41,7 +46,7 @@ function whatsappLink(vehicle: Vehicle) {
         </NuxtLink>
         <a
           class="vehicle-whatsapp"
-          :href="whatsappLink(vehicle)"
+          :href="whatsappHref"
           target="_blank"
           rel="noopener noreferrer"
           :aria-label="`Ask about the ${vehicle.year} ${vehicle.make} ${vehicle.model} on WhatsApp`"

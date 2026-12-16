@@ -88,3 +88,7 @@ on public.vehicle_images for all
 to authenticated
 using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
 with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+grant usage on schema public to anon, authenticated;
+grant select on public.vehicles, public.vehicle_images to anon, authenticated;
+grant insert, update, delete on public.vehicles, public.vehicle_images to authenticated;

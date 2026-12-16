@@ -1,4 +1,9 @@
 <script setup lang="ts">
+useHead({
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+})
+
+const { site } = useAppConfig()
 const supabase = useNuxtApp().$supabase
 const signingOut = ref(false)
 const errorMessage = ref('')
@@ -25,10 +30,20 @@ async function signOut() {
 <template>
   <div class="admin-shell">
     <aside class="admin-sidebar">
-      <NuxtLink class="admin-brand" to="/admin">
-        <img src="/images/global-jmk-logo.png" alt="Global JMK Auto" />
-        <span>ADMIN PORTAL</span>
-      </NuxtLink>
+      <div class="admin-brand-row">
+        <NuxtLink class="admin-brand" to="/admin">
+          <img src="/images/global-jmk-logo.png" :alt="site.name" />
+          <span>ADMIN PORTAL</span>
+        </NuxtLink>
+        <button
+          class="admin-mobile-signout"
+          type="button"
+          :disabled="signingOut"
+          @click="signOut"
+        >
+          {{ signingOut ? 'Signing out…' : 'Sign out' }}
+        </button>
+      </div>
       <div class="admin-nav-label">WORKSPACE</div>
       <nav class="admin-nav" aria-label="Admin navigation">
         <NuxtLink to="/admin" exact-active-class="active"><span>▦</span> Overview</NuxtLink>
@@ -36,7 +51,7 @@ async function signOut() {
         <NuxtLink to="/inventory" target="_blank"><span>↗</span> View public site</NuxtLink>
       </nav>
       <div class="admin-sidebar-bottom">
-        <a href="mailto:jokiteve2015@gmail.com"><span>?</span> Need help?</a>
+        <a :href="`mailto:${site.email}`"><span>?</span> Need help?</a>
         <button type="button" :disabled="signingOut" @click="signOut">
           <span>↪</span>{{ signingOut ? 'Signing out…' : 'Sign out' }}
         </button>

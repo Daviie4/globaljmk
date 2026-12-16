@@ -8,9 +8,25 @@ const supabase = useNuxtApp().$supabase
 const vehicles = ref<Pick<VehicleRow, 'id' | 'make' | 'model' | 'year' | 'status' | 'is_published' | 'updated_at'>[]>([])
 const loading = ref(true)
 const errorMessage = ref('')
+const searchQuery = ref('')
+const statusFilter = ref('')
+const publishFilter = ref<'all' | 'live' | 'draft'>('all')
 
 const publishedCount = computed(() => vehicles.value.filter((vehicle) => vehicle.is_published).length)
 const draftCount = computed(() => vehicles.value.length - publishedCount.value)
+const filteredVehicles = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  return vehicles.value.filter((vehicle) => {
+    const matchesSearch =
+      !q || `${vehicle.year} ${vehicle.make} ${vehicle.model}`.toLowerCase().includes(q)
+    const matchesStatus = !statusFilter.value || vehicle.status === statusFilter.value
+    const matchesPublish =
+      publishFilter.value === 'all' ||
+      (publishFilter.value === 'live' && vehicle.is_published) ||
+      (publishFilter.value === 'draft' && !vehicle.is_published)
+    return matchesSearch && matchesStatus && matchesPublish
+  })
+})
 
 onMounted(async () => {
   if (!supabase) {
@@ -56,7 +72,28 @@ onMounted(async () => {
     <section class="admin-panel">
       <div class="admin-panel-heading">
         <div><h2>All vehicles</h2><p>Update listings and publication status.</p></div>
-        <span class="admin-result-count">{{ vehicles.length }} listings</span>
+        <span class="admin-result-count">{{ filteredVehicles.length }} of {{ vehicles.length }} listings</span>
+      </div>
+
+      <div v-if="vehicles.length" class="admin-filter-bar">
+        <input
+          v-model="searchQuery"
+          type="search"
+          aria-label="Search inventory"
+          placeholder="Search make, model, or year…"
+        />
+        <select v-model="statusFilter" aria-label="Filter by availability">
+          <option value="">All statuses</option>
+          <option value="available">Available</option>
+          <option value="new">New arrival</option>
+          <option value="reserved">Reserved</option>
+          <option value="sold">Sold</option>
+        </select>
+        <select v-model="publishFilter" aria-label="Filter by visibility">
+          <option value="all">All visibility</option>
+          <option value="live">Live only</option>
+          <option value="draft">Drafts only</option>
+        </select>
       </div>
 
       <div v-if="loading" class="admin-loading">Loading inventory…</div>
@@ -71,11 +108,23 @@ onMounted(async () => {
         <p>Add your first vehicle to begin managing listings.</p>
         <NuxtLink class="admin-primary-button" to="/admin/vehicles/new">Add first vehicle</NuxtLink>
       </div>
+      <div v-else-if="!filteredVehicles.length" class="admin-empty-state">
+        <span>⌕</span>
+        <h3>No matching vehicles</h3>
+        <p>Try clearing your search or status filter.</p>
+        <button
+          class="admin-secondary-button"
+          type="button"
+          @click="searchQuery = ''; statusFilter = ''; publishFilter = 'all'"
+        >
+          Reset filters
+        </button>
+      </div>
       <div v-else class="admin-table-wrap">
         <table class="admin-table">
           <thead><tr><th>Vehicle</th><th>Year</th><th>Status</th><th>Published</th><th>Updated</th><th></th></tr></thead>
           <tbody>
-            <tr v-for="vehicle in vehicles" :key="vehicle.id">
+            <tr v-for="vehicle in filteredVehicles" :key="vehicle.id">
               <td><strong>{{ vehicle.make }} {{ vehicle.model }}</strong></td>
               <td>{{ vehicle.year }}</td>
               <td><span class="admin-status" :class="`admin-status-${vehicle.status}`">{{ vehicle.status }}</span></td>
