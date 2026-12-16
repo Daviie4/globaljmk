@@ -58,6 +58,8 @@ const loadingImages = ref(false)
 const isDragging = ref(false)
 const showLandscapeTip = ref(true)
 const showPasteBox = ref(false)
+const draggedPhotoId = ref<string | null>(null)
+const dropTargetPhotoId = ref<string | null>(null)
 const pasteText = ref('')
 const pasteSummary = ref('')
 const customTag = ref('')
@@ -310,15 +312,15 @@ function onDropFiles(event: DragEvent) {
   if (files.length) void processFiles(files)
 }
 
-async function movePhoto(index: number, delta: -1 | 1) {
-  const targetIndex = index + delta
-  if (targetIndex < 0 || targetIndex >= photos.value.length) return
+async function movePhoto(fromIndex: number, targetIndex: number) {
+  if (targetIndex < 0 || targetIndex >= photos.value.length || fromIndex === targetIndex) return
 
   errorMessage.value = ''
   successMessage.value = ''
 
+  const previousOrder = [...photos.value]
   const reordered = [...photos.value]
-  const [moved] = reordered.splice(index, 1)
+  const [moved] = reordered.splice(fromIndex, 1)
   if (!moved) return
   reordered.splice(targetIndex, 0, moved)
 
@@ -339,10 +341,49 @@ async function movePhoto(index: number, delta: -1 | 1) {
     if (failed?.error) throw failed.error
     successMessage.value = 'Photo order updated.'
   } catch (error) {
+    photos.value = previousOrder
     showError(error)
   } finally {
     reordering.value = false
   }
+}
+
+function startPhotoDrag(event: DragEvent, photo: EditorPhoto) {
+  if (reordering.value || photo.status !== 'ready') {
+    event.preventDefault()
+    return
+  }
+
+  draggedPhotoId.value = photo.localId
+  if (event.dataTransfer) {
+    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.setData('text/plain', photo.localId)
+  }
+}
+
+function allowPhotoDrop(event: DragEvent, targetPhotoId: string) {
+  if (!draggedPhotoId.value || draggedPhotoId.value === targetPhotoId) return
+  event.preventDefault()
+  event.stopPropagation()
+  dropTargetPhotoId.value = targetPhotoId
+  if (event.dataTransfer) event.dataTransfer.dropEffect = 'move'
+}
+
+async function dropPhoto(event: DragEvent, targetPhotoId: string) {
+  if (!draggedPhotoId.value) return
+  event.preventDefault()
+  event.stopPropagation()
+
+  const fromIndex = photos.value.findIndex((photo) => photo.localId === draggedPhotoId.value)
+  const targetIndex = photos.value.findIndex((photo) => photo.localId === targetPhotoId)
+  draggedPhotoId.value = null
+  dropTargetPhotoId.value = null
+  await movePhoto(fromIndex, targetIndex)
+}
+
+function clearPhotoDrag() {
+  draggedPhotoId.value = null
+  dropTargetPhotoId.value = null
 }
 
 async function removePhoto(photo: EditorPhoto) {
@@ -659,7 +700,7 @@ async function deleteVehicle() {
             <h2>Photos</h2>
             <p>
               <template v-if="uploadingCount > 0">Uploading {{ uploadingCount }} photo{{ uploadingCount === 1 ? '' : 's' }} in the background…</template>
-              <template v-else-if="readyPhotos.length > 0">All {{ readyPhotos.length }} photo{{ readyPhotos.length === 1 ? '' : 's' }} ready</template>
+              <template v-else-if="readyPhotos.length > 0">Drag photos to reorder — the first photo is the cover.</template>
               <template v-else>Drop photos first — they upload while you fill the details.</template>
             </p>
           </div>
@@ -704,10 +745,19 @@ async function deleteVehicle() {
         <article
           v-for="(photo, index) in photos"
           :key="photo.localId"
-          :class="{ 'is-cover': index === 0 }"
+          :draggable="photo.status === 'ready' && !reordering"
+          :class="{
+            'is-cover': index === 0,
+            'is-dragging': draggedPhotoId === photo.localId,
+            'is-drop-target': dropTargetPhotoId === photo.localId,
+          }"
+          @dragstart="startPhotoDrag($event, photo)"
+          @dragover="allowPhotoDrop($event, photo.localId)"
+          @drop="dropPhoto($event, photo.localId)"
+          @dragend="clearPhotoDrag"
         >
           <div class="admin-image-thumb">
-            <img :src="photo.secure_url" :alt="photo.alt_text || `${form.make} ${form.model}`" />
+            <img :src="photo.secure_url" :alt="photo.alt_text || `${form.make} ${form.model}`" draggable="false" />
             <span v-if="index === 0" class="admin-cover-badge">★ Cover</span>
             <span v-if="photo.status === 'uploading'" class="admin-upload-badge">Uploading…</span>
             <span v-else-if="photo.status === 'error'" class="admin-upload-badge is-error">Failed</span>
@@ -717,13 +767,13 @@ async function deleteVehicle() {
               type="button"
               :disabled="reordering || index === 0 || photo.status === 'uploading'"
               aria-label="Move photo earlier"
-              @click="movePhoto(index, -1)"
+              @click="movePhoto(index, index - 1)"
             >←</button>
             <button
               type="button"
               :disabled="reordering || index === photos.length - 1 || photo.status === 'uploading'"
               aria-label="Move photo later"
-              @click="movePhoto(index, 1)"
+              @click="movePhoto(index, index + 1)"
             >→</button>
             <button
               type="button"

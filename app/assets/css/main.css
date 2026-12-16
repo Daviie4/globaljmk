@@ -3862,6 +3862,21 @@ button {
   border: 1px solid #e5e8e1;
   border-radius: 3px;
   background: white;
+  cursor: grab;
+  transition: opacity 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.admin-image-grid article:active {
+  cursor: grabbing;
+}
+
+.admin-image-grid article.is-dragging {
+  opacity: 0.45;
+}
+
+.admin-image-grid article.is-drop-target {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(67, 94, 72, 0.18);
 }
 
 .admin-image-thumb {
