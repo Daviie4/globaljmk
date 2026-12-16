@@ -1,0 +1,700 @@
+[
+  {
+    "id": 1,
+    "make": "Toyota",
+    "model": "Prado",
+    "variant": "TX 2.8L Diesel",
+    "year": 2021,
+    "price": 8950000,
+    "mileage": 42000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "SUV",
+    "seats": 7,
+    "engine": "2.8L Turbo Diesel I4",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&q=65"
+    ],
+    "tags": [
+      "featured",
+      "premiumSUV"
+    ]
+  },
+  {
+    "id": 2,
+    "make": "Toyota",
+    "model": "Land Cruiser",
+    "variant": "ZX 3.3L Diesel",
+    "year": 2022,
+    "price": 15800000,
+    "mileage": 18000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "SUV",
+    "seats": 7,
+    "engine": "3.3L Twin-Turbo V6",
+    "location": "Mombasa",
+    "status": "new",
+    "images": [
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&q=65"
+    ],
+    "tags": [
+      "featured",
+      "luxury",
+      "newArrival"
+    ]
+  },
+  {
+    "id": 3,
+    "make": "Toyota",
+    "model": "Hilux",
+    "variant": "Invincible 2.4L",
+    "year": 2020,
+    "price": 5200000,
+    "mileage": 61000,
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "drive": "4WD",
+    "bodyType": "Pickup",
+    "seats": 5,
+    "engine": "2.4L Turbo Diesel",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=65",
+      "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=700&q=65"
+    ],
+    "tags": [
+      "pickup",
+      "affordable"
+    ]
+  },
+  {
+    "id": 4,
+    "make": "Toyota",
+    "model": "Harrier",
+    "variant": "Premium 2.0L",
+    "year": 2021,
+    "price": 4650000,
+    "mileage": 35000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "2.0L Petrol",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
+    ],
+    "tags": [
+      "familyCar",
+      "featured"
+    ]
+  },
+  {
+    "id": 5,
+    "make": "Toyota",
+    "model": "Corolla",
+    "variant": "Hybrid 1.8L",
+    "year": 2022,
+    "price": 3200000,
+    "mileage": 20000,
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "Sedan",
+    "seats": 5,
+    "engine": "1.8L Hybrid",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=65",
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=65"
+    ],
+    "tags": [
+      "affordable",
+      "familyCar"
+    ]
+  },
+  {
+    "id": 6,
+    "make": "Toyota",
+    "model": "RAV4",
+    "variant": "Adventure 2.0L",
+    "year": 2023,
+    "price": 6100000,
+    "mileage": 12000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "2.0L Petrol",
+    "location": "Mombasa",
+    "status": "new",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
+    ],
+    "tags": [
+      "newArrival",
+      "familyCar"
+    ]
+  },
+  {
+    "id": 7,
+    "make": "Nissan",
+    "model": "X-Trail",
+    "variant": "ST 2.0L",
+    "year": 2020,
+    "price": 3450000,
+    "mileage": 48000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "SUV",
+    "seats": 7,
+    "engine": "2.0L Petrol",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65"
+    ],
+    "tags": [
+      "familyCar",
+      "affordable"
+    ]
+  },
+  {
+    "id": 8,
+    "make": "Nissan",
+    "model": "Patrol",
+    "variant": "VTi 4.0L",
+    "year": 2019,
+    "price": 9200000,
+    "mileage": 55000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "SUV",
+    "seats": 7,
+    "engine": "4.0L V6",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
+    ],
+    "tags": [
+      "premiumSUV"
+    ]
+  },
+  {
+    "id": 9,
+    "make": "Nissan",
+    "model": "Navara",
+    "variant": "Pro-4X 2.5L",
+    "year": 2021,
+    "price": 4800000,
+    "mileage": 39000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "Pickup",
+    "seats": 5,
+    "engine": "2.5L Turbo Diesel",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=700&q=65",
+      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=65"
+    ],
+    "tags": [
+      "pickup"
+    ]
+  },
+  {
+    "id": 10,
+    "make": "Subaru",
+    "model": "Forester",
+    "variant": "XT 2.0L",
+    "year": 2020,
+    "price": 3350000,
+    "mileage": 44000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "2.0L Turbo Boxer",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
+    ],
+    "tags": [
+      "familyCar",
+      "affordable"
+    ]
+  },
+  {
+    "id": 11,
+    "make": "Subaru",
+    "model": "Impreza",
+    "variant": "Sport 1.6L",
+    "year": 2019,
+    "price": 2100000,
+    "mileage": 52000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "Hatchback",
+    "seats": 5,
+    "engine": "1.6L Boxer",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=700&q=65",
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=65"
+    ],
+    "tags": [
+      "affordable"
+    ]
+  },
+  {
+    "id": 12,
+    "make": "Mercedes-Benz",
+    "model": "E-Class",
+    "variant": "E300 AMG Line",
+    "year": 2022,
+    "price": 11500000,
+    "mileage": 16000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "Sedan",
+    "seats": 5,
+    "engine": "2.0L Turbo I4",
+    "location": "Mombasa",
+    "status": "new",
+    "images": [
+      "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=700&q=65",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=65"
+    ],
+    "tags": [
+      "executiveCar",
+      "luxury",
+      "newArrival"
+    ]
+  },
+  {
+    "id": 13,
+    "make": "Mercedes-Benz",
+    "model": "GLE",
+    "variant": "450 4MATIC",
+    "year": 2022,
+    "price": 16800000,
+    "mileage": 14000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "3.0L Turbo I6",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65",
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
+    ],
+    "tags": [
+      "luxury",
+      "premiumSUV"
+    ]
+  },
+  {
+    "id": 14,
+    "make": "Mercedes-Benz",
+    "model": "G-Class",
+    "variant": "G63 AMG",
+    "year": 2023,
+    "price": 32500000,
+    "mileage": 6000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "Luxury",
+    "seats": 5,
+    "engine": "4.0L Biturbo V8",
+    "location": "Mombasa",
+    "status": "reserved",
+    "images": [
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?w=700&q=65",
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65"
+    ],
+    "tags": [
+      "luxury",
+      "featured"
+    ]
+  },
+  {
+    "id": 15,
+    "make": "BMW",
+    "model": "5 Series",
+    "variant": "530i M Sport",
+    "year": 2021,
+    "price": 9800000,
+    "mileage": 28000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "Sedan",
+    "seats": 5,
+    "engine": "2.0L Turbo I4",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=65",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&q=65"
+    ],
+    "tags": [
+      "executiveCar"
+    ]
+  },
+  {
+    "id": 16,
+    "make": "BMW",
+    "model": "X5",
+    "variant": "xDrive40i",
+    "year": 2022,
+    "price": 14200000,
+    "mileage": 19000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "3.0L Turbo I6",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=65"
+    ],
+    "tags": [
+      "premiumSUV",
+      "luxury"
+    ]
+  },
+  {
+    "id": 17,
+    "make": "Audi",
+    "model": "Q7",
+    "variant": "55 TFSI Quattro",
+    "year": 2021,
+    "price": 12900000,
+    "mileage": 25000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 7,
+    "engine": "3.0L V6",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?w=700&q=65"
+    ],
+    "tags": [
+      "premiumSUV",
+      "familyCar"
+    ]
+  },
+  {
+    "id": 18,
+    "make": "Lexus",
+    "model": "LX",
+    "variant": "570 VX",
+    "year": 2021,
+    "price": 19500000,
+    "mileage": 21000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "Luxury",
+    "seats": 7,
+    "engine": "5.7L V8",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=65",
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65"
+    ],
+    "tags": [
+      "luxury",
+      "executiveCar"
+    ]
+  },
+  {
+    "id": 19,
+    "make": "Lexus",
+    "model": "RX",
+    "variant": "350 F Sport",
+    "year": 2022,
+    "price": 9700000,
+    "mileage": 15000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "3.5L V6",
+    "location": "Mombasa",
+    "status": "new",
+    "images": [
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
+    ],
+    "tags": [
+      "premiumSUV",
+      "newArrival"
+    ]
+  },
+  {
+    "id": 20,
+    "make": "Mitsubishi",
+    "model": "Pajero",
+    "variant": "Exceed 3.0L",
+    "year": 2019,
+    "price": 4100000,
+    "mileage": 58000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "SUV",
+    "seats": 7,
+    "engine": "3.0L V6",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65",
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
+    ],
+    "tags": [
+      "affordable",
+      "familyCar"
+    ]
+  },
+  {
+    "id": 21,
+    "make": "Mazda",
+    "model": "CX-5",
+    "variant": "Touring 2.0L",
+    "year": 2020,
+    "price": 3050000,
+    "mileage": 41000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "2.0L Skyactiv",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=65"
+    ],
+    "tags": [
+      "affordable",
+      "familyCar"
+    ]
+  },
+  {
+    "id": 22,
+    "make": "Honda",
+    "model": "CR-V",
+    "variant": "EX 2.4L",
+    "year": 2020,
+    "price": 3400000,
+    "mileage": 37000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "2.4L I4",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65"
+    ],
+    "tags": [
+      "familyCar"
+    ]
+  },
+  {
+    "id": 23,
+    "make": "Land Rover",
+    "model": "Range Rover",
+    "variant": "Vogue 3.0L",
+    "year": 2022,
+    "price": 22800000,
+    "mileage": 12000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "Luxury",
+    "seats": 5,
+    "engine": "3.0L Turbo Diesel I6",
+    "location": "Mombasa",
+    "status": "new",
+    "images": [
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65",
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?w=700&q=65"
+    ],
+    "tags": [
+      "luxury",
+      "newArrival",
+      "featured"
+    ]
+  },
+  {
+    "id": 24,
+    "make": "Land Rover",
+    "model": "Defender",
+    "variant": "110 P400",
+    "year": 2022,
+    "price": 17600000,
+    "mileage": 9500,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "3.0L Turbo I6",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65",
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=65"
+    ],
+    "tags": [
+      "premiumSUV",
+      "luxury"
+    ]
+  },
+  {
+    "id": 25,
+    "make": "Volvo",
+    "model": "XC60",
+    "variant": "Inscription",
+    "year": 2021,
+    "price": 8300000,
+    "mileage": 22000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "SUV",
+    "seats": 5,
+    "engine": "2.0L Turbo I4",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=65",
+      "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=700&q=65"
+    ],
+    "tags": [
+      "premiumSUV"
+    ]
+  },
+  {
+    "id": 26,
+    "make": "Porsche",
+    "model": "Cayenne",
+    "variant": "S Coupe",
+    "year": 2022,
+    "price": 21400000,
+    "mileage": 11000,
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "drive": "AWD",
+    "bodyType": "Luxury",
+    "seats": 5,
+    "engine": "2.9L V6 Biturbo",
+    "location": "Mombasa",
+    "status": "reserved",
+    "images": [
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?w=700&q=65",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=65"
+    ],
+    "tags": [
+      "luxury",
+      "featured"
+    ]
+  },
+  {
+    "id": 27,
+    "make": "Toyota",
+    "model": "Hilux",
+    "variant": "SR5 2.8L",
+    "year": 2023,
+    "price": 6700000,
+    "mileage": 8000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "drive": "4WD",
+    "bodyType": "Pickup",
+    "seats": 5,
+    "engine": "2.8L Turbo Diesel",
+    "location": "Mombasa",
+    "status": "new",
+    "images": [
+      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=65",
+      "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=700&q=65"
+    ],
+    "tags": [
+      "pickup",
+      "newArrival"
+    ]
+  },
+  {
+    "id": 28,
+    "make": "Nissan",
+    "model": "Note",
+    "variant": "e-Power X",
+    "year": 2021,
+    "price": 1950000,
+    "mileage": 29000,
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "drive": "2WD",
+    "bodyType": "Hatchback",
+    "seats": 5,
+    "engine": "1.2L Hybrid",
+    "location": "Mombasa",
+    "status": "instock",
+    "images": [
+      "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=700&q=65",
+      "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=65"
+    ],
+    "tags": [
+      "affordable"
+    ]
+  }
+]

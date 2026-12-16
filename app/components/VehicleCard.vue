@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import type { Vehicle } from '../types/vehicle'
+
+defineProps<{ vehicle: Vehicle }>()
+
+function whatsappLink(vehicle: Vehicle) {
+  const message = `Hello Global JMK Auto, I am interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model}. Please share more details.`
+  return `https://wa.me/254737579415?text=${encodeURIComponent(message)}`
+}
+</script>
+
+<template>
+  <article class="vehicle-card">
+    <NuxtLink class="vehicle-image" :to="`/vehicles/${vehicle.id}`">
+      <img
+        :src="vehicle.images[0]"
+        :alt="`${vehicle.year} ${vehicle.make} ${vehicle.model}`"
+        loading="lazy"
+      />
+      <span class="vehicle-status" :class="`status-${vehicle.status}`">
+        {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : 'Available' }}
+      </span>
+      <span class="image-arrow" aria-hidden="true">↗</span>
+    </NuxtLink>
+    <div class="vehicle-content">
+      <div class="vehicle-title-row">
+        <div>
+          <span class="vehicle-year">{{ vehicle.year }} · {{ vehicle.bodyType }}</span>
+          <h3><NuxtLink :to="`/vehicles/${vehicle.id}`">{{ vehicle.make }} {{ vehicle.model }}</NuxtLink></h3>
+        </div>
+      </div>
+      <p class="vehicle-variant">{{ vehicle.variant }}</p>
+      <div class="vehicle-specs">
+        <span><i aria-hidden="true">↗</i>{{ vehicle.mileage.toLocaleString() }} km</span>
+        <span><i aria-hidden="true">◉</i>{{ vehicle.transmission }}</span>
+        <span><i aria-hidden="true">⌁</i>{{ vehicle.fuel }}</span>
+      </div>
+      <div class="vehicle-card-actions">
+        <NuxtLink class="vehicle-enquire" :to="`/vehicles/${vehicle.id}`">
+          View details <span aria-hidden="true">→</span>
+        </NuxtLink>
+        <a
+          class="vehicle-whatsapp"
+          :href="whatsappLink(vehicle)"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`Ask about the ${vehicle.year} ${vehicle.make} ${vehicle.model} on WhatsApp`"
+        >WhatsApp</a>
+      </div>
+    </div>
+  </article>
+</template>
