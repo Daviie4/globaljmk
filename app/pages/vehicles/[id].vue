@@ -1,9 +1,22 @@
 <script setup lang="ts">
-import inventory from '../../../data/vehicles.json'
+import type { Vehicle } from '../../types/vehicle'
 
 const route = useRoute()
-const vehicle = inventory.find((item) => String(item.id) === route.params.id)
+const { data: inventoryData, error } = await useFetch<Vehicle[]>('/api/vehicles')
 
+if (error.value) {
+  throw createError({
+    statusCode: error.value.statusCode || 500,
+    statusMessage: error.value.statusMessage || 'Could not load vehicle inventory.',
+  })
+}
+
+const inventory = inventoryData.value
+if (!inventory) {
+  throw createError({ statusCode: 503, statusMessage: 'Vehicle inventory is unavailable.' })
+}
+
+const vehicle = inventory.find((item) => String(item.id) === route.params.id)
 if (!vehicle) {
   throw createError({ statusCode: 404, statusMessage: 'Vehicle not found' })
 }
@@ -38,7 +51,7 @@ useHead({
         <div class="vehicle-gallery-main">
           <img :src="activeImage" :alt="`${vehicle.year} ${vehicle.make} ${vehicle.model}`" />
           <span class="vehicle-status" :class="`status-${vehicle.status}`">
-            {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : 'Available' }}
+            {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : vehicle.status === 'sold' ? 'Sold' : 'Available' }}
           </span>
         </div>
         <div v-if="vehicle.images.length > 1" class="vehicle-thumbnails">
@@ -61,7 +74,7 @@ useHead({
         <p class="vehicle-detail-variant">{{ vehicle.variant }}</p>
         <p class="vehicle-availability">
           <span :class="`status-dot status-dot-${vehicle.status}`"></span>
-          {{ vehicle.status === 'new' ? 'New arrival' : vehicle.status === 'reserved' ? 'Currently reserved' : 'Available to enquire' }}
+          {{ vehicle.status === 'new' ? 'New arrival' : vehicle.status === 'reserved' ? 'Currently reserved' : vehicle.status === 'sold' ? 'Sold' : 'Available to enquire' }}
         </p>
         <div class="vehicle-detail-actions">
           <a class="button button-dark" :href="whatsappUrl" target="_blank" rel="noopener noreferrer">

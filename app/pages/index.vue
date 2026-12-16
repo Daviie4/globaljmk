@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import inventory from '../../data/vehicles.json'
+import type { Vehicle } from '../types/vehicle'
 
-const featuredVehicles = inventory
-  .filter((vehicle) => vehicle.tags.includes('featured') && vehicle.status !== 'reserved')
-  .slice(0, 3)
-const makes = [...new Set(inventory.map((vehicle) => vehicle.make))].sort()
+const { data: inventoryData, error: inventoryError } = await useFetch<Vehicle[]>('/api/vehicles')
+const inventory = computed(() => inventoryData.value ?? [])
+const featuredVehicles = computed(() =>
+  inventory.value
+    .filter((vehicle) => vehicle.tags.includes('featured') && vehicle.status !== 'reserved')
+    .slice(0, 3),
+)
+const makes = computed(() => [...new Set(inventory.value.map((vehicle) => vehicle.make))].sort())
 const search = reactive({ make: '', bodyType: '' })
 
 function searchCars() {
@@ -105,6 +109,9 @@ useHead({
         </div>
         <NuxtLink class="text-link desktop-link" to="/inventory">View all {{ inventory.length }} cars <span>→</span></NuxtLink>
       </div>
+      <p v-if="inventoryError" class="catalog-error" role="alert">
+        Vehicle listings could not be loaded. Please try again later or contact our team.
+      </p>
       <div class="vehicle-grid featured-grid">
         <VehicleCard v-for="vehicle in featuredVehicles" :key="vehicle.id" :vehicle="vehicle" />
       </div>

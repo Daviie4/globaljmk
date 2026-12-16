@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import inventory from '../../data/vehicles.json'
+import type { Vehicle } from '../types/vehicle'
 
 const route = useRoute()
+const { data: inventoryData, error: inventoryError } = await useFetch<Vehicle[]>('/api/vehicles')
+const inventory = computed(() => inventoryData.value ?? [])
 const queryValue = (value: string | string[] | null | undefined) =>
   typeof value === 'string' ? value : ''
 
@@ -12,12 +14,12 @@ const filters = reactive({
   sort: 'recommended',
 })
 
-const makes = [...new Set(inventory.map((vehicle) => vehicle.make))].sort()
-const bodyTypes = [...new Set(inventory.map((vehicle) => vehicle.bodyType))].sort()
+const makes = computed(() => [...new Set(inventory.value.map((vehicle) => vehicle.make))].sort())
+const bodyTypes = computed(() => [...new Set(inventory.value.map((vehicle) => vehicle.bodyType))].sort())
 
 const filteredVehicles = computed(() => {
   const query = filters.query.trim().toLowerCase()
-  const matching = inventory.filter((vehicle) => {
+  const matching = inventory.value.filter((vehicle) => {
     const matchesText =
       !query ||
       `${vehicle.make} ${vehicle.model} ${vehicle.variant}`.toLowerCase().includes(query)
@@ -74,6 +76,10 @@ useHead({
           </div>
           <span class="inventory-total">{{ filteredVehicles.length }} <small>cars</small></span>
         </div>
+
+        <p v-if="inventoryError" class="catalog-error" role="alert">
+          Vehicle listings could not be loaded. Please try again later or contact our team.
+        </p>
 
         <div class="inventory-controls">
           <label class="inventory-search">

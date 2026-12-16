@@ -1,5 +1,5 @@
 export interface Vehicle {
-  id: number
+  id: string | number
   make: string
   model: string
   variant: string

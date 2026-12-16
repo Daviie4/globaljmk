@@ -18,7 +18,7 @@ function whatsappLink(vehicle: Vehicle) {
         loading="lazy"
       />
       <span class="vehicle-status" :class="`status-${vehicle.status}`">
-        {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : 'Available' }}
+        {{ vehicle.status === 'new' ? 'Just arrived' : vehicle.status === 'reserved' ? 'Reserved' : vehicle.status === 'sold' ? 'Sold' : 'Available' }}
       </span>
       <span class="image-arrow" aria-hidden="true">↗</span>
     </NuxtLink>
