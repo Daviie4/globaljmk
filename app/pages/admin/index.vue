@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { VehicleRow } from '../../types/database'
+import { confirmAdminDelete, showAdminError, showAdminSuccess } from '../../utils/admin-alerts'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
 useHead({ title: 'Inventory overview | Global JMK Admin' })
@@ -13,7 +14,6 @@ interface InventoryVehicle
 const vehicles = ref<InventoryVehicle[]>([])
 const loading = ref(true)
 const errorMessage = ref('')
-const deleteError = ref('')
 const searchQuery = ref('')
 const statusFilter = ref('')
 const publishFilter = ref<'all' | 'live' | 'draft'>('all')
@@ -78,9 +78,10 @@ onMounted(async () => {
 })
 
 async function deleteVehicle(vehicle: InventoryVehicle) {
-  if (!supabase || !window.confirm(`Delete ${vehicle.make} ${vehicle.model}? This cannot be undone.`)) return
+  if (!supabase) return
+  const confirmed = await confirmAdminDelete(`${vehicle.make} ${vehicle.model}`)
+  if (!confirmed) return
 
-  deleteError.value = ''
   try {
     const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
     if (sessionError) throw sessionError
@@ -104,8 +105,9 @@ async function deleteVehicle(vehicle: InventoryVehicle) {
     const { error } = await supabase.from('vehicles').delete().eq('id', vehicle.id)
     if (error) throw error
     vehicles.value = vehicles.value.filter((item) => item.id !== vehicle.id)
+    await showAdminSuccess('Vehicle deleted.')
   } catch (error) {
-    deleteError.value = error instanceof Error ? error.message : 'Could not delete this vehicle.'
+    await showAdminError(error)
   }
 }
 </script>
@@ -181,7 +183,6 @@ async function deleteVehicle(vehicle: InventoryVehicle) {
         </button>
       </div>
       <div v-else class="admin-table-wrap">
-        <div v-if="deleteError" class="admin-form-error" role="alert">{{ deleteError }}</div>
         <table class="admin-table">
           <thead><tr><th>Vehicle</th><th>Year</th><th>Status</th><th>Published</th><th>Updated</th><th>Actions</th></tr></thead>
           <tbody>
@@ -200,12 +201,10 @@ async function deleteVehicle(vehicle: InventoryVehicle) {
               <td>
                 <div class="admin-row-actions">
                   <NuxtLink
-                    v-if="vehicle.is_published"
                     class="admin-row-icon"
-                    :to="`/vehicles/${vehicle.id}`"
-                    target="_blank"
-                    aria-label="View public vehicle"
-                    title="View public vehicle"
+                    :to="`/admin/vehicles/${vehicle.id}/view`"
+                    aria-label="View vehicle"
+                    title="View vehicle"
                   >↗</NuxtLink>
                   <NuxtLink
                     class="admin-row-icon"

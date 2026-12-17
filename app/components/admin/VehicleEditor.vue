@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import type { VehicleImageRow, VehicleRow, VehicleStatus } from '../../types/database'
 import {
+  confirmAdminDelete,
+  getAdminErrorMessage,
+  showAdminError,
+  showAdminSuccess,
+} from '../../utils/admin-alerts'
+import {
   BODY_TYPES,
   DRIVE_TYPES,
   FUEL_TYPES,
@@ -52,7 +58,6 @@ const savedId = ref<string | null>(props.vehicle?.id ?? null)
 
 const saving = ref(false)
 const deleting = ref(false)
-const confirmDelete = ref(false)
 const reordering = ref(false)
 const loadingImages = ref(false)
 const isDragging = ref(false)
@@ -99,13 +104,13 @@ const readyPhotos = computed(() => photos.value.filter((photo) => photo.status =
 const canPublish = computed(() => readyPhotos.value.length > 0 && uploadingCount.value === 0)
 
 function showError(error: unknown) {
-  if (error instanceof Error) {
-    errorMessage.value = error.message
-  } else if (error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {
-    errorMessage.value = error.message
-  } else {
-    errorMessage.value = 'An unexpected error occurred.'
-  }
+  errorMessage.value = getAdminErrorMessage(error)
+  void showAdminError(error)
+}
+
+function showSuccess(message: string) {
+  successMessage.value = message
+  void showAdminSuccess(message)
 }
 
 function revokePreview(photo: EditorPhoto) {
@@ -339,7 +344,7 @@ async function movePhoto(fromIndex: number, targetIndex: number) {
     )
     const failed = results.find((result) => result.error)
     if (failed?.error) throw failed.error
-    successMessage.value = 'Photo order updated.'
+    showSuccess('Photo order updated.')
   } catch (error) {
     photos.value = previousOrder
     showError(error)
@@ -410,7 +415,7 @@ async function removePhoto(photo: EditorPhoto) {
 
     revokePreview(photo)
     photos.value = photos.value.filter((item) => item.localId !== photo.localId)
-    successMessage.value = 'Photo removed.'
+    showSuccess('Photo removed.')
   } catch (error) {
     showError(error)
   }
@@ -599,17 +604,19 @@ async function saveVehicle(options: { publish: boolean; addAnother?: boolean }) 
       Object.assign(form, createInitialForm())
       pasteText.value = ''
       pasteSummary.value = ''
-      successMessage.value = options.publish
-        ? 'Vehicle published! Ready to add the next one.'
-        : 'Draft saved! Ready to add the next one.'
+      showSuccess(
+        options.publish
+          ? 'Vehicle published! Ready to add the next one.'
+          : 'Draft saved! Ready to add the next one.',
+      )
       if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
 
-    successMessage.value = options.publish ? 'Vehicle published.' : 'Draft saved.'
+    showSuccess(options.publish ? 'Vehicle published.' : 'Draft saved.')
     if (wasNew) {
       savedId.value = vehicleId
-      await navigateTo(options.publish ? `/vehicles/${vehicleId}` : `/admin/vehicles/${vehicleId}`)
+      await navigateTo(`/admin/vehicles/${vehicleId}/view`)
     }
   } catch (error) {
     showError(error)
@@ -620,6 +627,11 @@ async function saveVehicle(options: { publish: boolean; addAnother?: boolean }) 
 
 async function deleteVehicle() {
   if (!supabase || !savedId.value) return
+  const confirmed = await confirmAdminDelete(
+    `${form.year} ${form.make} ${form.model}`.trim(),
+  )
+  if (!confirmed) return
+
   errorMessage.value = ''
   successMessage.value = ''
   deleting.value = true
@@ -638,11 +650,11 @@ async function deleteVehicle() {
 
     const { error } = await supabase.from('vehicles').delete().eq('id', savedId.value)
     if (error) throw error
+    await showAdminSuccess('Vehicle deleted.')
     await navigateTo('/admin')
   } catch (error) {
     showError(error)
     deleting.value = false
-    confirmDelete.value = false
   }
 }
 </script>
@@ -1004,33 +1016,13 @@ async function deleteVehicle() {
     <!-- Delete section when editing -->
     <div v-if="savedId" class="editor-danger-row">
       <button
-        v-if="!confirmDelete"
         class="admin-danger-button"
         type="button"
         :disabled="saving || uploadingCount > 0 || deleting"
-        @click="confirmDelete = true"
+        @click="deleteVehicle"
       >
-        Delete vehicle
+        {{ deleting ? 'Deleting…' : 'Delete vehicle' }}
       </button>
-      <div v-else class="editor-delete-group">
-        <span class="editor-delete-confirm-label">Delete this listing permanently?</span>
-        <button
-          class="admin-danger-button is-solid"
-          type="button"
-          :disabled="deleting"
-          @click="deleteVehicle"
-        >
-          {{ deleting ? 'Deleting…' : 'Confirm delete' }}
-        </button>
-        <button
-          class="admin-secondary-button"
-          type="button"
-          :disabled="deleting"
-          @click="confirmDelete = false"
-        >
-          Keep
-        </button>
-      </div>
     </div>
 
     <!-- Sticky Bottom Action Bar -->
