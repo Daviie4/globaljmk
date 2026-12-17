@@ -57,6 +57,16 @@ const makes = computed(() => [...new Set(inventory.value.map((vehicle) => vehicl
 const bodyTypes = computed(() =>
   [...new Set(inventory.value.map((vehicle) => vehicle.bodyType).filter(Boolean))].sort(),
 )
+const brandLogos = [
+  { name: 'Toyota', slug: 'toyota' },
+  { name: 'Nissan', slug: 'nissan' },
+  { name: 'Honda', slug: 'honda' },
+  { name: 'Mitsubishi', slug: 'mitsubishi' },
+  { name: 'Mazda', slug: 'mazda' },
+  { name: 'Subaru', slug: 'subaru' },
+  { name: 'Volkswagen', slug: 'volkswagen' },
+  { name: 'BMW', slug: 'bmw' },
+]
 const search = reactive({ make: '', bodyType: '' })
 
 function searchCars() {
@@ -168,6 +178,37 @@ useHead({
       <div class="trust-item"><span>02</span><strong>Carefully selected</strong><small>Quality and value come first</small></div>
       <div class="trust-item"><span>03</span><strong>Here to help</strong><small>Clear answers, every step</small></div>
       <div class="trust-item"><span>04</span><strong>Easy to reach</strong><small>Call or WhatsApp our team</small></div>
+    </section>
+
+    <section class="brand-marquee" aria-labelledby="brand-marquee-title">
+      <div class="brand-marquee-heading">
+        <span id="brand-marquee-title">Brands we deal with</span>
+        <small>Quality choices across trusted makes</small>
+      </div>
+      <div class="brand-marquee-window">
+        <div class="brand-marquee-track">
+          <div class="brand-marquee-group">
+            <div v-for="brand in brandLogos" :key="brand.name" class="brand-logo-item">
+              <img
+                :src="`https://cdn.simpleicons.org/${brand.slug}/355347`"
+                :alt="`${brand.name} logo`"
+                loading="lazy"
+              />
+              <span>{{ brand.name }}</span>
+            </div>
+          </div>
+          <div class="brand-marquee-group" aria-hidden="true">
+            <div v-for="brand in brandLogos" :key="brand.name" class="brand-logo-item">
+              <img
+                :src="`https://cdn.simpleicons.org/${brand.slug}/355347`"
+                alt=""
+                loading="lazy"
+              />
+              <span>{{ brand.name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <template v-for="(section, index) in vehicleSections" :key="section.tag">

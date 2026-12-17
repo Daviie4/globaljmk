@@ -535,6 +535,90 @@ button {
   font-size: 10px;
 }
 
+.brand-marquee {
+  overflow: hidden;
+  padding: 28px 0 31px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.brand-marquee-heading {
+  display: flex;
+  max-width: 1320px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto 22px;
+  padding: 0 40px;
+}
+
+.brand-marquee-heading span {
+  color: var(--accent-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.75px;
+  text-transform: uppercase;
+}
+
+.brand-marquee-heading small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.brand-marquee-window {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brand-scroll 32s linear infinite;
+}
+
+.brand-marquee:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+.brand-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 52px;
+  padding-right: 52px;
+}
+
+.brand-logo-item {
+  display: flex;
+  min-width: 130px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  color: var(--ink-soft);
+}
+
+.brand-logo-item img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.72;
+}
+
+.brand-logo-item span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+@keyframes brand-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .section {
   max-width: 1320px;
   margin: 0 auto;
@@ -1471,6 +1555,11 @@ button {
   .faq-section {
     width: calc(100% - 80px);
   }
+
+  .brand-marquee-heading {
+    width: calc(100% - 80px);
+    padding: 0;
+  }
 }
 
 @media (max-width: 1050px) {
@@ -1580,6 +1669,33 @@ button {
   .main-nav.is-open {
     display: flex;
     flex-direction: column;
+  }
+
+  .brand-marquee {
+    padding: 24px 0 27px;
+  }
+
+  .brand-marquee-heading {
+    width: calc(100% - 36px);
+    margin-bottom: 18px;
+  }
+
+  .brand-marquee-heading small {
+    display: none;
+  }
+
+  .brand-marquee-group {
+    gap: 38px;
+    padding-right: 38px;
+  }
+
+  .brand-logo-item {
+    min-width: 112px;
+  }
+
+  .brand-logo-item img {
+    width: 30px;
+    height: 30px;
   }
 
   .main-nav > a:not(.nav-cta) {
@@ -2073,6 +2189,10 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+    .brand-marquee-track {
+      animation: none;
+    }
 }
 
 .site {
