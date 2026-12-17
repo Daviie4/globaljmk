@@ -1790,6 +1790,44 @@ button {
     font-size: 16px;
   }
 
+  .category-section .vehicle-card {
+    display: grid;
+    min-height: 132px;
+    grid-template-columns: clamp(112px, 31vw, 132px) minmax(0, 1fr);
+  }
+
+  .category-section .vehicle-image {
+    height: 132px;
+  }
+
+  .category-section .vehicle-content {
+    min-width: 0;
+    padding: 12px 13px;
+  }
+
+  .category-section .vehicle-year {
+    font-size: 8px;
+  }
+
+  .category-section .vehicle-title-row h3 {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .category-section .vehicle-variant,
+  .category-section .vehicle-card-actions {
+    display: none;
+  }
+
+  .category-section .vehicle-specs {
+    gap: 7px 10px;
+    margin-top: 10px;
+    padding: 9px 0 0;
+    border-bottom: 0;
+    font-size: 9px;
+  }
+
   .mobile-all-cars {
     display: flex;
     width: 100%;
