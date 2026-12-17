@@ -58,14 +58,14 @@ const bodyTypes = computed(() =>
   [...new Set(inventory.value.map((vehicle) => vehicle.bodyType).filter(Boolean))].sort(),
 )
 const brandLogos = [
-  { name: 'Toyota', slug: 'toyota' },
-  { name: 'Nissan', slug: 'nissan' },
-  { name: 'Honda', slug: 'honda' },
-  { name: 'Mitsubishi', slug: 'mitsubishi' },
-  { name: 'Mazda', slug: 'mazda' },
-  { name: 'Subaru', slug: 'subaru' },
-  { name: 'Volkswagen', slug: 'volkswagen' },
-  { name: 'BMW', slug: 'bmw' },
+  { name: 'Toyota', slug: 'toyota', color: 'eb0a1e' },
+  { name: 'Nissan', slug: 'nissan', color: 'c3002f' },
+  { name: 'Honda', slug: 'honda', color: 'cc0000' },
+  { name: 'Mitsubishi', slug: 'mitsubishi', color: 'e60012' },
+  { name: 'Mazda', slug: 'mazda', color: '0066b1' },
+  { name: 'Subaru', slug: 'subaru', color: '0068b3' },
+  { name: 'Volkswagen', slug: 'volkswagen', color: '001e50' },
+  { name: 'BMW', slug: 'bmw', color: '0066b1' },
 ]
 const search = reactive({ make: '', bodyType: '' })
 
@@ -190,7 +190,7 @@ useHead({
           <div class="brand-marquee-group">
             <div v-for="brand in brandLogos" :key="brand.name" class="brand-logo-item">
               <img
-                :src="`https://cdn.simpleicons.org/${brand.slug}/355347`"
+                :src="`https://cdn.simpleicons.org/${brand.slug}/${brand.color}`"
                 :alt="`${brand.name} logo`"
                 loading="lazy"
               />
@@ -200,7 +200,7 @@ useHead({
           <div class="brand-marquee-group" aria-hidden="true">
             <div v-for="brand in brandLogos" :key="brand.name" class="brand-logo-item">
               <img
-                :src="`https://cdn.simpleicons.org/${brand.slug}/355347`"
+                :src="`https://cdn.simpleicons.org/${brand.slug}/${brand.color}`"
                 alt=""
                 loading="lazy"
               />

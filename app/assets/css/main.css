@@ -602,8 +602,6 @@ button {
   width: 34px;
   height: 34px;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.72;
 }
 
 .brand-logo-item span {
