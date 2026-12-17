@@ -5,9 +5,15 @@ definePageMeta({ layout: 'admin', middleware: 'admin' })
 useHead({ title: 'Inventory overview | Global JMK Admin' })
 
 const supabase = useNuxtApp().$supabase
-const vehicles = ref<Pick<VehicleRow, 'id' | 'make' | 'model' | 'year' | 'status' | 'is_published' | 'updated_at'>[]>([])
+interface InventoryVehicle
+  extends Pick<VehicleRow, 'id' | 'make' | 'model' | 'year' | 'status' | 'is_published' | 'updated_at'> {
+  image?: string
+}
+
+const vehicles = ref<InventoryVehicle[]>([])
 const loading = ref(true)
 const errorMessage = ref('')
+const deleteError = ref('')
 const searchQuery = ref('')
 const statusFilter = ref('')
 const publishFilter = ref<'all' | 'live' | 'draft'>('all')
@@ -46,8 +52,62 @@ onMounted(async () => {
     return
   }
 
-  vehicles.value = data
+  const vehicleIds = data.map((vehicle) => vehicle.id)
+  const { data: images, error: imageError } = await supabase
+    .from('vehicle_images')
+    .select('vehicle_id, secure_url, position')
+    .in('vehicle_id', vehicleIds)
+    .order('position')
+
+  if (imageError) {
+    errorMessage.value = imageError.message
+    return
+  }
+
+  const coverByVehicle = new Map<string, string>()
+  for (const image of images) {
+    if (!coverByVehicle.has(image.vehicle_id)) {
+      coverByVehicle.set(image.vehicle_id, image.secure_url)
+    }
+  }
+
+  vehicles.value = data.map((vehicle) => ({
+    ...vehicle,
+    image: coverByVehicle.get(vehicle.id),
+  }))
 })
+
+async function deleteVehicle(vehicle: InventoryVehicle) {
+  if (!supabase || !window.confirm(`Delete ${vehicle.make} ${vehicle.model}? This cannot be undone.`)) return
+
+  deleteError.value = ''
+  try {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
+    if (sessionError) throw sessionError
+    if (!sessionData.session) throw new Error('Your admin session has expired. Sign in again.')
+
+    const { data: imageRows, error: imageError } = await supabase
+      .from('vehicle_images')
+      .select('cloudinary_public_id')
+      .eq('vehicle_id', vehicle.id)
+    if (imageError) throw imageError
+
+    for (const image of imageRows) {
+      if (!image.cloudinary_public_id) continue
+      await $fetch('/api/admin/cloudinary-delete', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${sessionData.session.access_token}` },
+        body: { publicId: image.cloudinary_public_id },
+      })
+    }
+
+    const { error } = await supabase.from('vehicles').delete().eq('id', vehicle.id)
+    if (error) throw error
+    vehicles.value = vehicles.value.filter((item) => item.id !== vehicle.id)
+  } catch (error) {
+    deleteError.value = error instanceof Error ? error.message : 'Could not delete this vehicle.'
+  }
+}
 </script>
 
 <template>
@@ -121,16 +181,47 @@ onMounted(async () => {
         </button>
       </div>
       <div v-else class="admin-table-wrap">
+        <div v-if="deleteError" class="admin-form-error" role="alert">{{ deleteError }}</div>
         <table class="admin-table">
-          <thead><tr><th>Vehicle</th><th>Year</th><th>Status</th><th>Published</th><th>Updated</th><th></th></tr></thead>
+          <thead><tr><th>Vehicle</th><th>Year</th><th>Status</th><th>Published</th><th>Updated</th><th>Actions</th></tr></thead>
           <tbody>
             <tr v-for="vehicle in filteredVehicles" :key="vehicle.id">
-              <td><strong>{{ vehicle.make }} {{ vehicle.model }}</strong></td>
+              <td>
+                <div class="admin-vehicle-cell">
+                  <img v-if="vehicle.image" :src="vehicle.image" :alt="`${vehicle.make} ${vehicle.model}`" />
+                  <span v-else class="admin-vehicle-placeholder" aria-hidden="true">▧</span>
+                  <strong>{{ vehicle.make }} {{ vehicle.model }}</strong>
+                </div>
+              </td>
               <td>{{ vehicle.year }}</td>
               <td><span class="admin-status" :class="`admin-status-${vehicle.status}`">{{ vehicle.status }}</span></td>
               <td><span class="admin-published" :class="{ 'is-draft': !vehicle.is_published }">{{ vehicle.is_published ? 'Live' : 'Draft' }}</span></td>
               <td>{{ new Date(vehicle.updated_at).toLocaleDateString() }}</td>
-              <td><NuxtLink class="admin-row-action" :to="`/admin/vehicles/${vehicle.id}`">Edit <span>→</span></NuxtLink></td>
+              <td>
+                <div class="admin-row-actions">
+                  <NuxtLink
+                    v-if="vehicle.is_published"
+                    class="admin-row-icon"
+                    :to="`/vehicles/${vehicle.id}`"
+                    target="_blank"
+                    aria-label="View public vehicle"
+                    title="View public vehicle"
+                  >↗</NuxtLink>
+                  <NuxtLink
+                    class="admin-row-icon"
+                    :to="`/admin/vehicles/${vehicle.id}`"
+                    aria-label="Edit vehicle"
+                    title="Edit vehicle"
+                  >✎</NuxtLink>
+                  <button
+                    class="admin-row-icon is-danger"
+                    type="button"
+                    aria-label="Delete vehicle"
+                    title="Delete vehicle"
+                    @click="deleteVehicle(vehicle)"
+                  >✕</button>
+                </div>
+              </td>
             </tr>
           </tbody>
         </table>

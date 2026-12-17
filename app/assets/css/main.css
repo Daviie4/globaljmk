@@ -3722,6 +3722,67 @@ button {
   font-weight: 700;
 }
 
+.admin-vehicle-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-vehicle-cell img,
+.admin-vehicle-placeholder {
+  width: 54px;
+  height: 38px;
+  flex: 0 0 54px;
+  border-radius: 3px;
+}
+
+.admin-vehicle-cell img {
+  object-fit: cover;
+}
+
+.admin-vehicle-placeholder {
+  display: grid;
+  place-items: center;
+  background: #edf0eb;
+  color: #879087;
+}
+
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.admin-row-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid #dde2dc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.admin-row-icon:hover {
+  border-color: var(--green);
+  background: #f1f5f0;
+  color: var(--green);
+}
+
+.admin-row-icon.is-danger {
+  color: #8e463c;
+}
+
+.admin-row-icon.is-danger:hover {
+  border-color: #bd7569;
+  background: #fcf3f1;
+}
+
 .admin-status,
 .admin-published {
   display: inline-flex;

@@ -609,7 +609,7 @@ async function saveVehicle(options: { publish: boolean; addAnother?: boolean }) 
     successMessage.value = options.publish ? 'Vehicle published.' : 'Draft saved.'
     if (wasNew) {
       savedId.value = vehicleId
-      await navigateTo(`/admin/vehicles/${vehicleId}`)
+      await navigateTo(options.publish ? `/vehicles/${vehicleId}` : `/admin/vehicles/${vehicleId}`)
     }
   } catch (error) {
     showError(error)
